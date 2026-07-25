@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>guns.lol</title>
+    
+    <style>
+        /* ────────── CUSTOMIZATION SETTINGS ────────── */
+        /* Change these values to customize your page */
+        
+        :root {
+            /* Background */
+            --bg-image: url('background.png');      /* Set your background image */
+            --bg-color: #0a0a0a;                    /* Fallback background color */
+            
+            /* Crosshair */
+            --crosshair-color: #ff0044;             /* Crosshair color */
+            --crosshair-size: 40px;                 /* Crosshair size */
+            --crosshair-thickness: 3px;             /* Crosshair line thickness */
+            
+            /* Name */
+            --display-name: 'Yuki';              /* Your displayed name */
+            --name-color: #ffffff;                  /* Name text color */
+            --name-size: 48px;                      /* Name font size */
+            --name-font: 'Impact', sans-serif;      /* Name font */
+            
+            /* Mouse cursor */
+            --cursor-url: url('cursor.png');        /* Custom cursor image */
+            
+            /* ── Music Player ── */
+            --song-label: 'Now Playing';             /* Label above song */
+            --song-name: '223s';           /* Song title */
+            --music-image: url('music_image.png');   /* Album art */
+        }
+        
+        /* ────────── STYLES ────────── */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: var(--bg-color);
+            background-image: var(--bg-image);
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            cursor: var(--cursor-url), auto;
+            user-select: none;
+        }
+        
+        /* ── Crosshair ── */
+        .crosshair {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 999;
+            width: var(--crosshair-size);
+            height: var(--crosshair-size);
+        }
+        
+        .crosshair::before,
+        .crosshair::after {
+            content: '';
+            position: absolute;
+            background: var(--crosshair-color);
+        }
+        
+        /* Horizontal line */
+        .crosshair::before {
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: var(--crosshair-thickness);
+            transform: translateY(-50%);
+            box-shadow: 0 0 6px rgba(255, 0, 68, 0.5);
+        }
+        
+        /* Vertical line */
+        .crosshair::after {
+            left: 50%;
+            top: 0;
+            height: 100%;
+            width: var(--crosshair-thickness);
+            transform: translateX(-50%);
+            box-shadow: 0 0 6px rgba(255, 0, 68, 0.5);
+        }
+        
+        /* Center dot */
+        .crosshair .dot {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--crosshair-color);
+            box-shadow: 0 0 10px var(--crosshair-color);
+        }
+        
+        /* ── Main Card ── */
+        .card {
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(16px);
+            border: 2px solid rgba(255, 255, 255, 0.08);
+            border-radius: 32px;
+            padding: 48px 56px;
+            text-align: center;
+            max-width: 480px;
+            width: 90%;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8);
+            transition: all 0.3s ease;
+        }
+        
+        .card:hover {
+            border-color: rgba(255, 0, 68, 0.3);
+            box-shadow: 0 25px 60px rgba(255, 0, 68, 0.1);
+        }
+        
+        /* ── Name ── */
+        .name {
+            font-size: var(--name-size);
+            color: var(--name-color);
+            font-family: var(--name-font);
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-shadow: 0 0 30px rgba(255, 255, 255, 0.15);
+            margin-bottom: 8px;
+            word-break: break-word;
+        }
+        
+        .name::before {
+            content: var(--display-name);
+        }
+        
+        /* ── Music Player ── */
+        .music-player {
+            margin-top: 24px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        
+        .music-label {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: rgba(255, 255, 255, 0.4);
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+        
+        .music-label::before {
+            content: var(--song-label);
+        }
+        
+        .music-info {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            justify-content: center;
+        }
+        
+        .music-image {
+            width: 56px;
+            height: 56px;
+            border-radius: 12px;
+            background: var(--bg-color);
+            background-image: var(--music-image);
+            background-size: cover;
+            background-position: center;
+            flex-shrink: 0;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        
+        .music-song {
+            font-size: 16px;
+            font-weight: 600;
+            color: #ffffff;
+            letter-spacing: 0.5px;
+        }
+        
+        .music-song::before {
+            content: var(--song-name);
+        }
+        
+        /* ── Footer ── */
+        .footer {
+            margin-top: 20px;
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.15);
+            letter-spacing: 1px;
+        }
+        
+        .footer a {
+            color: rgba(255, 0, 68, 0.5);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer a:hover {
+            color: rgba(255, 0, 68, 0.8);
+        }
+        
+        /* ── Responsive ── */
+        @media (max-width: 600px) {
+            .card {
+                padding: 32px 24px;
+            }
+            :root {
+                --name-size: 32px;
+                --crosshair-size: 30px;
+            }
+            .music-info {
+                flex-direction: column;
+                gap: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ════════ CROSSHAIR ════════ -->
+    <div class="crosshair">
+        <div class="dot"></div>
+    </div>
+
+    <!-- ════════ MAIN CARD ════════ -->
+    <div class="card">
+        <div class="name"></div>
+
+        <div class="music-player">
+            <div class="music-label"></div>
+            <div class="music-info">
+                <div class="music-image"></div>
+                <div class="music-song"></div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <a href="#" target="_blank">guns.lol</a> &bull; vercel.app
+        </div>
+    </div>
+
+    <!-- ════════ AUDIO (hidden) ════════ -->
+    <audio id="bgMusic" loop autoplay>
+        <source src="song.mp3" type="audio/mpeg">
+        <!-- ⚡ Set your song file: song.mp3 ⚡ -->
+    </audio>
+
+    <script>
+        // ─────────────────────────────────────────────
+        //  🎯 CUSTOMIZATION: Edit these values directly
+        // ─────────────────────────────────────────────
+        
+        const CONFIG = {
+            // ── Background ──
+            backgroundImage: 'background.png',   // Your background image file
+            backgroundColor: '#0a0a0a',
+            
+            // ── Crosshair ──
+            crosshairColor: '#ff0044',
+            crosshairSize: 40,
+            crosshairThickness: 3,
+            
+            // ── Name ──
+            displayName: 'YourName',
+            nameColor: '#ffffff',
+            nameSize: 48,
+            nameFont: "'Impact', sans-serif",
+            
+            // ── Cursor ──
+            cursorImage: 'cursor.png',
+            
+            // ── Music ──
+            songLabel: 'Now Playing',
+            songName: 'Your Song Name',
+            musicImage: 'music_image.png',
+            musicFile: 'song.mp3',
+        };
+        
+        // ─────────────────────────────────────────────
+        //  Apply config to CSS custom properties
+        // ─────────────────────────────────────────────
+        
+        const root = document.documentElement;
+        
+        function applyConfig() {
+            // Background
+            if (CONFIG.backgroundImage) {
+                root.style.setProperty('--bg-image', `url('${CONFIG.backgroundImage}')`);
+            }
+            root.style.setProperty('--bg-color', CONFIG.backgroundColor);
+            
+            // Crosshair
+            root.style.setProperty('--crosshair-color', CONFIG.crosshairColor);
+            root.style.setProperty('--crosshair-size', CONFIG.crosshairSize + 'px');
+            root.style.setProperty('--crosshair-thickness', CONFIG.crosshairThickness + 'px');
+            
+            // Name
+            root.style.setProperty('--display-name', `'${CONFIG.displayName}'`);
+            root.style.setProperty('--name-color', CONFIG.nameColor);
+            root.style.setProperty('--name-size', CONFIG.nameSize + 'px');
+            root.style.setProperty('--name-font', CONFIG.nameFont);
+            
+            // Cursor
+            if (CONFIG.cursorImage) {
+                root.style.setProperty('--cursor-url', `url('${CONFIG.cursorImage}')`);
+            }
+            
+            // Music
+            root.style.setProperty('--song-label', `'${CONFIG.songLabel}'`);
+            root.style.setProperty('--song-name', `'${CONFIG.songName}'`);
+            if (CONFIG.musicImage) {
+                root.style.setProperty('--music-image', `url('${CONFIG.musicImage}')`);
+            }
+            
+            // Audio
+            const audio = document.getElementById('bgMusic');
+            if (CONFIG.musicFile) {
+                audio.querySelector('source').src = CONFIG.musicFile;
+                audio.load();
+            }
+        }
+        
+        // ── Auto-play audio (user gesture required) ──
+        document.addEventListener('click', () => {
+            const audio = document.getElementById('bgMusic');
+            if (audio.paused) {
+                audio.play().catch(() => {});
+            }
+        }, { once: true });
+        
+        // ── Apply on load ──
+        applyConfig();
+        
+        console.log('🔫 guns.lol loaded!');
+        console.log('📁 Edit CONFIG in the <script> tag to customize.');
+        console.log('📂 Files needed: background.png, cursor.png, music_image.png, song.mp3');
+    </script>
+</body>
+</html>
