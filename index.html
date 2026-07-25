@@ -14,11 +14,6 @@
             --bg-image: none;
             --bg-color: #1a0a1e;                    /* Fallback background color */
             
-            /* Crosshair */
-            --crosshair-color: #ff69b4;             /* Pink crosshair for Yuki */
-            --crosshair-size: 40px;                 /* Crosshair size */
-            --crosshair-thickness: 3px;             /* Crosshair line thickness */
-            
             /* Name */
             --display-name: 'Yuki ♡';                /* Your displayed name */
             --name-color: #ffb6e6;                  /* Name text color */
@@ -100,7 +95,7 @@
             font-weight: 600;
         }
         
-        /* ── Corner Lyrics - The Cure ── */
+        /* ── Corner Lyrics - Honey Bee ── */
         .lyric-tl {
             top: 25px;
             left: 30px;
@@ -142,7 +137,7 @@
             color: rgba(220, 200, 255, 0.75);
         }
         
-        /* ── Side Lyrics - Drivers License ── */
+        /* ── Side Lyrics - Honey Bee (Left) ── */
         .lyric-left {
             top: 50%;
             left: 25px;
@@ -243,58 +238,6 @@
             color: #ff69b4 !important;
             text-shadow: 0 0 30px rgba(255, 105, 180, 0.4);
             transition: all 0.3s;
-        }
-        
-        /* ── Crosshair ── */
-        .crosshair {
-            position: fixed;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            pointer-events: none;
-            z-index: 999;
-            width: var(--crosshair-size);
-            height: var(--crosshair-size);
-        }
-        
-        .crosshair::before,
-        .crosshair::after {
-            content: '';
-            position: absolute;
-            background: var(--crosshair-color);
-        }
-        
-        /* Horizontal line */
-        .crosshair::before {
-            top: 50%;
-            left: 0;
-            width: 100%;
-            height: var(--crosshair-thickness);
-            transform: translateY(-50%);
-            box-shadow: 0 0 15px rgba(255, 105, 180, 0.6);
-        }
-        
-        /* Vertical line */
-        .crosshair::after {
-            left: 50%;
-            top: 0;
-            height: 100%;
-            width: var(--crosshair-thickness);
-            transform: translateX(-50%);
-            box-shadow: 0 0 15px rgba(255, 105, 180, 0.6);
-        }
-        
-        /* Center dot */
-        .crosshair .dot {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: var(--crosshair-color);
-            box-shadow: 0 0 25px var(--crosshair-color);
         }
         
         /* ── Main Card ── */
@@ -527,7 +470,6 @@
             }
             :root {
                 --name-size: 36px;
-                --crosshair-size: 30px;
             }
             .music-info {
                 flex-direction: column;
@@ -566,15 +508,17 @@
 <body>
 
     <!-- ══════════════════════════════════════════════ -->
-    <!--  🎵 SONG 1: THE CURE - Olivia Rodrigo         -->
+    <!--  🎵 SONG 1: HONEY BEE - Olivia Rodrigo        -->
     <!-- ══════════════════════════════════════════════ -->
     
-    <!-- Top Left - The Cure -->
+    <!-- Top Left - Honey Bee -->
     <div class="lyric-container lyric-tl">
         <span class="song-title-label">✦ Honey Bee</span>
-        <span class="lyric-line" style="--i:0;">Baby boy honey bee</span>
-        <span class="lyric-line" style="--i:1;">got to love the way</span>
-        <span class="lyric-line" style="--i:2;">you look at me</span>
+        <span class="lyric-line" style="--i:0;">I wish I wish I wish</span>
+        <span class="lyric-line" style="--i:1;">you loved me less</span>
+        <span class="lyric-line" style="--i:2;">Baby boy honey bee</span>
+        <span class="lyric-line" style="--i:3;">got to love the way</span>
+        <span class="lyric-line" style="--i:4;">you look at me</span>
     </div>
     
     <!-- Top Right - The Cure -->
@@ -612,12 +556,28 @@
     </div>
 
     <!-- ══════════════════════════════════════════════ -->
-    <!--  🎵 SONG 3: DRIVERS LICENSE - Olivia Rodrigo  -->
+    <!--  🎵 SONG 3: HONEY BEE (Side Lyrics)          -->
     <!-- ══════════════════════════════════════════════ -->
     
+    <!-- Left Side - Honey Bee -->
+    <div class="lyric-container lyric-left">
+        <span class="song-title-label" style="writing-mode: horizontal-tb; margin-bottom: 12px;">✦ Honey Bee</span>
+        <span class="lyric-line" style="--i:0;">I wish I wish</span>
+        <span class="lyric-line" style="--i:1;">I wish you</span>
+        <span class="lyric-line" style="--i:2;">loved me less</span>
+        <span class="lyric-line" style="--i:3;">baby boy</span>
+        <span class="lyric-line" style="--i:4;">honey bee</span>
+    </div>
     
-    
-    
+    <!-- Right Side - Honey Bee -->
+    <div class="lyric-container lyric-right">
+        <span class="song-title-label" style="writing-mode: horizontal-tb; margin-bottom: 12px;">✦ Honey Bee</span>
+        <span class="lyric-line" style="--i:0;">got to love</span>
+        <span class="lyric-line" style="--i:1;">the way you</span>
+        <span class="lyric-line" style="--i:2;">look at me</span>
+        <span class="lyric-line" style="--i:3;">don't go</span>
+        <span class="lyric-line" style="--i:4;">don't go</span>
+    </div>
 
     <!-- ══════════════════════════════════════════════ -->
     <!--  🎵 SONG 4: DEJA VU - Olivia Rodrigo          -->
@@ -706,11 +666,6 @@
             backgroundImage: 'https://i.pinimg.com/1200x/a9/df/0d/a9df0d29eb035abf085a31cf9a87d37a.jpg',
             backgroundColor: '#1a0a1e',
             
-            // ── Crosshair ──
-            crosshairColor: '#ff69b4',          // Pink for Yuki
-            crosshairSize: 40,
-            crosshairThickness: 3,
-            
             // ── Name ──
             displayName: 'Yuki ♡',
             nameColor: '#ffb6e6',
@@ -744,11 +699,6 @@
                 root.style.setProperty('--bg-image', `url('${CONFIG.backgroundImage}')`);
             }
             root.style.setProperty('--bg-color', CONFIG.backgroundColor);
-            
-            // Crosshair
-            root.style.setProperty('--crosshair-color', CONFIG.crosshairColor);
-            root.style.setProperty('--crosshair-size', CONFIG.crosshairSize + 'px');
-            root.style.setProperty('--crosshair-thickness', CONFIG.crosshairThickness + 'px');
             
             // Name
             root.style.setProperty('--display-name', `'${CONFIG.displayName}'`);
@@ -871,6 +821,7 @@
         console.log('🔗 All images and music use direct URLs - no files needed!');
         console.log('🎵 Currently playing: Olivia Rodrigo - The Cure');
         console.log('✨ 4 songs with lyrics in all corners!');
+        console.log('🐝 New song: Honey Bee - "I wish I wish I wish you loved me less"');
     </script>
 </body>
 </html>
