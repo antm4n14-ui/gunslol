@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>guns.lol</title>
+    <title>Yuki ♡</title>
     
     <style>
         /* ────────── CUSTOMIZATION SETTINGS ────────── */
@@ -12,25 +12,25 @@
         :root {
             /* Background */
             --bg-image: url('background.png');      /* Set your background image */
-            --bg-color: #0a0a0a;                    /* Fallback background color */
+            --bg-color: #1a0a1e;                    /* Fallback background color */
             
             /* Crosshair */
-            --crosshair-color: #ff0044;             /* Crosshair color */
+            --crosshair-color: #ff69b4;             /* Pink crosshair for Yuki */
             --crosshair-size: 40px;                 /* Crosshair size */
             --crosshair-thickness: 3px;             /* Crosshair line thickness */
             
             /* Name */
-            --display-name: 'Yuki';              /* Your displayed name */
-            --name-color: #ffffff;                  /* Name text color */
-            --name-size: 48px;                      /* Name font size */
-            --name-font: 'Impact', sans-serif;      /* Name font */
+            --display-name: 'Yuki ♡';                /* Your displayed name */
+            --name-color: #ffb6e6;                  /* Name text color */
+            --name-size: 52px;                      /* Name font size */
+            --name-font: 'Georgia', serif;          /* Name font */
             
             /* Mouse cursor */
             --cursor-url: url('cursor.png');        /* Custom cursor image */
             
             /* ── Music Player ── */
-            --song-label: 'Now Playing';             /* Label above song */
-            --song-name: '223s';           /* Song title */
+            --song-label: '♫ currently playing';     /* Label above song */
+            --song-name: 'Olivia Rodrigo';           /* Song title */
             --music-image: url('music_image.png');   /* Album art */
         }
         
@@ -51,9 +51,10 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Georgia', 'Segoe UI', serif;
             cursor: var(--cursor-url), auto;
             user-select: none;
+            position: relative;
         }
         
         /* ── Crosshair ── */
@@ -82,7 +83,7 @@
             width: 100%;
             height: var(--crosshair-thickness);
             transform: translateY(-50%);
-            box-shadow: 0 0 6px rgba(255, 0, 68, 0.5);
+            box-shadow: 0 0 10px rgba(255, 105, 180, 0.5);
         }
         
         /* Vertical line */
@@ -92,7 +93,7 @@
             height: 100%;
             width: var(--crosshair-thickness);
             transform: translateX(-50%);
-            box-shadow: 0 0 6px rgba(255, 0, 68, 0.5);
+            box-shadow: 0 0 10px rgba(255, 105, 180, 0.5);
         }
         
         /* Center dot */
@@ -101,30 +102,30 @@
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
-            width: 6px;
-            height: 6px;
+            width: 8px;
+            height: 8px;
             border-radius: 50%;
             background: var(--crosshair-color);
-            box-shadow: 0 0 10px var(--crosshair-color);
+            box-shadow: 0 0 20px var(--crosshair-color);
         }
         
         /* ── Main Card ── */
         .card {
-            background: rgba(0, 0, 0, 0.75);
-            backdrop-filter: blur(16px);
-            border: 2px solid rgba(255, 255, 255, 0.08);
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(255, 105, 180, 0.2);
             border-radius: 32px;
             padding: 48px 56px;
             text-align: center;
-            max-width: 480px;
+            max-width: 520px;
             width: 90%;
-            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8), 0 0 40px rgba(255, 105, 180, 0.05);
             transition: all 0.3s ease;
         }
         
         .card:hover {
-            border-color: rgba(255, 0, 68, 0.3);
-            box-shadow: 0 25px 60px rgba(255, 0, 68, 0.1);
+            border-color: rgba(255, 105, 180, 0.4);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8), 0 0 60px rgba(255, 105, 180, 0.1);
         }
         
         /* ── Name ── */
@@ -134,8 +135,8 @@
             font-family: var(--name-font);
             font-weight: 700;
             letter-spacing: 2px;
-            text-shadow: 0 0 30px rgba(255, 255, 255, 0.15);
-            margin-bottom: 8px;
+            text-shadow: 0 0 30px rgba(255, 182, 230, 0.2);
+            margin-bottom: 4px;
             word-break: break-word;
         }
         
@@ -143,9 +144,37 @@
             content: var(--display-name);
         }
         
+        /* ── Bio Info ── */
+        .bio-info {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 14px;
+            letter-spacing: 1px;
+            line-height: 1.8;
+            margin-top: 8px;
+            margin-bottom: 20px;
+            font-family: 'Segoe UI', sans-serif;
+        }
+        
+        .bio-info span {
+            display: inline-block;
+            margin: 0 6px;
+        }
+        
+        .bio-info .divider {
+            color: rgba(255, 105, 180, 0.3);
+        }
+        
+        /* ── Divider ── */
+        .divider-line {
+            border: none;
+            height: 1px;
+            background: linear-gradient(to right, transparent, rgba(255, 105, 180, 0.3), transparent);
+            margin: 16px 0;
+        }
+        
         /* ── Music Player ── */
         .music-player {
-            margin-top: 24px;
+            margin-top: 16px;
             padding: 20px;
             background: rgba(255, 255, 255, 0.04);
             border-radius: 20px;
@@ -153,12 +182,13 @@
         }
         
         .music-label {
-            font-size: 12px;
-            text-transform: uppercase;
-            letter-spacing: 3px;
+            font-size: 13px;
+            text-transform: lowercase;
+            letter-spacing: 2px;
             color: rgba(255, 255, 255, 0.4);
-            margin-bottom: 6px;
-            font-weight: 600;
+            margin-bottom: 10px;
+            font-weight: 400;
+            font-family: 'Segoe UI', sans-serif;
         }
         
         .music-label::before {
@@ -181,36 +211,81 @@
             background-size: cover;
             background-position: center;
             flex-shrink: 0;
-            border: 1px solid rgba(255, 255, 255, 0.06);
+            border: 2px solid rgba(255, 105, 180, 0.2);
         }
         
         .music-song {
-            font-size: 16px;
+            font-size: 18px;
             font-weight: 600;
             color: #ffffff;
             letter-spacing: 0.5px;
+            font-family: 'Georgia', serif;
         }
         
         .music-song::before {
             content: var(--song-name);
         }
         
+        /* ── Artist List ── */
+        .artist-list {
+            margin-top: 16px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 12px;
+            justify-content: center;
+            font-family: 'Segoe UI', sans-serif;
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.5);
+            letter-spacing: 0.5px;
+        }
+        
+        .artist-list span {
+            transition: color 0.3s;
+            cursor: default;
+        }
+        
+        .artist-list span:hover {
+            color: rgba(255, 105, 180, 0.7);
+        }
+        
+        .artist-list .artist-dot {
+            color: rgba(255, 105, 180, 0.2);
+        }
+        
+        /* ── Quote ── */
+        .quote {
+            margin-top: 20px;
+            padding-top: 16px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.3);
+            font-style: italic;
+            letter-spacing: 0.5px;
+            line-height: 1.6;
+            font-family: 'Georgia', serif;
+        }
+        
+        .quote::before {
+            content: '"Keep going. One day you\'ll thank yourself for not giving up."';
+        }
+        
         /* ── Footer ── */
         .footer {
             margin-top: 20px;
-            font-size: 12px;
-            color: rgba(255, 255, 255, 0.15);
-            letter-spacing: 1px;
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.1);
+            letter-spacing: 2px;
+            font-family: 'Segoe UI', sans-serif;
         }
         
         .footer a {
-            color: rgba(255, 0, 68, 0.5);
+            color: rgba(255, 105, 180, 0.3);
             text-decoration: none;
             transition: color 0.3s;
         }
         
         .footer a:hover {
-            color: rgba(255, 0, 68, 0.8);
+            color: rgba(255, 105, 180, 0.6);
         }
         
         /* ── Responsive ── */
@@ -219,12 +294,19 @@
                 padding: 32px 24px;
             }
             :root {
-                --name-size: 32px;
+                --name-size: 36px;
                 --crosshair-size: 30px;
             }
             .music-info {
                 flex-direction: column;
                 gap: 8px;
+            }
+            .bio-info {
+                font-size: 12px;
+            }
+            .artist-list {
+                font-size: 11px;
+                gap: 6px 10px;
             }
         }
     </style>
@@ -239,6 +321,16 @@
     <!-- ════════ MAIN CARD ════════ -->
     <div class="card">
         <div class="name"></div>
+        
+        <div class="bio-info">
+            <span>Age • ask</span>
+            <span class="divider">✦</span>
+            <span>Height • 5'3</span>
+            <span class="divider">✦</span>
+            <span>Status • taken</span>
+        </div>
+
+        <hr class="divider-line" />
 
         <div class="music-player">
             <div class="music-label"></div>
@@ -248,15 +340,29 @@
             </div>
         </div>
 
+        <div class="artist-list">
+            <span>Chappell Roan</span>
+            <span class="artist-dot">•</span>
+            <span>Laufey</span>
+            <span class="artist-dot">•</span>
+            <span>KATSEYE</span>
+            <span class="artist-dot">•</span>
+            <span>ILLIT</span>
+            <span class="artist-dot">•</span>
+            <span>LE SSERAFIM</span>
+        </div>
+
+        <div class="quote"></div>
+
         <div class="footer">
-            <a href="#" target="_blank">guns.lol</a> &bull; vercel.app
+            <a href="#" target="_blank">guns.lol</a> &bull; yuki ♡
         </div>
     </div>
 
     <!-- ════════ AUDIO (hidden) ════════ -->
     <audio id="bgMusic" loop autoplay>
         <source src="song.mp3" type="audio/mpeg">
-        <!-- ⚡ Set your song file: song.mp3 ⚡ -->
+        <!-- ⚡ Set your song file: song.mp3 (Olivia Rodrigo - The Cure) ⚡ -->
     </audio>
 
     <script>
@@ -267,27 +373,27 @@
         const CONFIG = {
             // ── Background ──
             backgroundImage: 'background.png',   // Your background image file
-            backgroundColor: '#0a0a0a',
+            backgroundColor: '#1a0a1e',
             
             // ── Crosshair ──
-            crosshairColor: '#ff0044',
+            crosshairColor: '#ff69b4',          // Pink for Yuki
             crosshairSize: 40,
             crosshairThickness: 3,
             
             // ── Name ──
-            displayName: 'YourName',
-            nameColor: '#ffffff',
-            nameSize: 48,
-            nameFont: "'Impact', sans-serif",
+            displayName: 'Yuki ♡',
+            nameColor: '#ffb6e6',
+            nameSize: 52,
+            nameFont: "'Georgia', serif",
             
             // ── Cursor ──
             cursorImage: 'cursor.png',
             
             // ── Music ──
-            songLabel: 'Now Playing',
-            songName: 'Your Song Name',
-            musicImage: 'music_image.png',
-            musicFile: 'song.mp3',
+            songLabel: '♫ currently playing',
+            songName: 'Olivia Rodrigo',         // Main artist
+            musicImage: 'music_image.png',      // Olivia Rodrigo album art
+            musicFile: 'song.mp3',              // The Cure by Olivia Rodrigo
         };
         
         // ─────────────────────────────────────────────
@@ -345,9 +451,10 @@
         // ── Apply on load ──
         applyConfig();
         
-        console.log('🔫 guns.lol loaded!');
+        console.log('🌸 Yuki ♡ guns.lol loaded!');
         console.log('📁 Edit CONFIG in the <script> tag to customize.');
         console.log('📂 Files needed: background.png, cursor.png, music_image.png, song.mp3');
+        console.log('🎵 Currently playing: Olivia Rodrigo - The Cure');
     </script>
 </body>
 </html>
