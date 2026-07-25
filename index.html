@@ -55,6 +55,143 @@
             cursor: var(--cursor-url), auto;
             user-select: none;
             position: relative;
+            overflow: hidden;
+        }
+        
+        /* ── Background Overlay for better text readability ── */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.3);
+            z-index: 0;
+        }
+        
+        /* ── Lyric Floating Text Containers ── */
+        .lyric-container {
+            position: fixed;
+            z-index: 1;
+            pointer-events: none;
+            font-family: 'Georgia', serif;
+            font-style: italic;
+            color: rgba(255, 182, 230, 0.15);
+            letter-spacing: 1px;
+            line-height: 1.8;
+            text-shadow: 0 0 30px rgba(255, 105, 180, 0.05);
+            animation: floatLyrics 20s infinite alternate ease-in-out;
+        }
+        
+        .lyric-container:hover {
+            color: rgba(255, 182, 230, 0.25);
+            transition: color 0.5s;
+        }
+        
+        /* ── Corner Lyrics ── */
+        .lyric-tl {
+            top: 30px;
+            left: 30px;
+            text-align: left;
+            font-size: 14px;
+            max-width: 250px;
+            animation-delay: 0s;
+        }
+        
+        .lyric-tr {
+            top: 30px;
+            right: 30px;
+            text-align: right;
+            font-size: 14px;
+            max-width: 250px;
+            animation-delay: 3s;
+        }
+        
+        .lyric-bl {
+            bottom: 30px;
+            left: 30px;
+            text-align: left;
+            font-size: 14px;
+            max-width: 250px;
+            animation-delay: 6s;
+        }
+        
+        .lyric-br {
+            bottom: 30px;
+            right: 30px;
+            text-align: right;
+            font-size: 14px;
+            max-width: 250px;
+            animation-delay: 9s;
+        }
+        
+        /* ── Side Lyrics (Free space) ── */
+        .lyric-left {
+            top: 50%;
+            left: 20px;
+            transform: translateY(-50%);
+            text-align: center;
+            font-size: 13px;
+            max-width: 180px;
+            animation-delay: 2s;
+            writing-mode: vertical-rl;
+            letter-spacing: 4px;
+        }
+        
+        .lyric-right {
+            top: 50%;
+            right: 20px;
+            transform: translateY(-50%);
+            text-align: center;
+            font-size: 13px;
+            max-width: 180px;
+            animation-delay: 5s;
+            writing-mode: vertical-rl;
+            letter-spacing: 4px;
+        }
+        
+        /* ── Floating animation ── */
+        @keyframes floatLyrics {
+            0% {
+                opacity: 0.3;
+                transform: translateY(0px) rotate(0deg);
+            }
+            25% {
+                opacity: 0.6;
+                transform: translateY(-5px) rotate(0.5deg);
+            }
+            50% {
+                opacity: 0.4;
+                transform: translateY(5px) rotate(-0.5deg);
+            }
+            75% {
+                opacity: 0.7;
+                transform: translateY(-3px) rotate(0.3deg);
+            }
+            100% {
+                opacity: 0.3;
+                transform: translateY(0px) rotate(0deg);
+            }
+        }
+        
+        /* ── Individual lyric line animations ── */
+        .lyric-line {
+            display: block;
+            opacity: 0;
+            animation: fadeInLyric 4s forwards;
+            animation-delay: calc(var(--i, 0) * 1.5s);
+        }
+        
+        @keyframes fadeInLyric {
+            0% {
+                opacity: 0;
+                transform: translateX(-10px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(0);
+            }
         }
         
         /* ── Crosshair ── */
@@ -111,6 +248,8 @@
         
         /* ── Main Card ── */
         .card {
+            position: relative;
+            z-index: 2;
             background: rgba(0, 0, 0, 0.7);
             backdrop-filter: blur(20px);
             border: 2px solid rgba(255, 105, 180, 0.2);
@@ -349,10 +488,84 @@
                 font-size: 11px;
                 gap: 6px 10px;
             }
+            
+            .lyric-container {
+                display: none;
+            }
+            
+            .lyric-left,
+            .lyric-right {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 900px) {
+            .lyric-left,
+            .lyric-right {
+                display: none;
+            }
         }
     </style>
 </head>
 <body>
+
+    <!-- ══════════════════════════════════════════════ -->
+    <!--  ✨ LYRICS IN CORNERS & FREE SPACE            -->
+    <!-- ══════════════════════════════════════════════ -->
+    
+    <!-- Top Left -->
+    <div class="lyric-container lyric-tl">
+        <span class="lyric-line" style="--i:0;">Baby boy honey boy</span>
+        <span class="lyric-line" style="--i:1;">got to love the way</span>
+        <span class="lyric-line" style="--i:2;">you look at me</span>
+        <span class="lyric-line" style="--i:3;">I wish I wish I wish</span>
+        <span class="lyric-line" style="--i:4;">you loved me less</span>
+    </div>
+    
+    <!-- Top Right -->
+    <div class="lyric-container lyric-tr">
+        <span class="lyric-line" style="--i:0;">Ur in my way now</span>
+        <span class="lyric-line" style="--i:1;">don't go don't go</span>
+        <span class="lyric-line" style="--i:2;">where you don't belong</span>
+        <span class="lyric-line" style="--i:3;">Tell me something honest</span>
+        <span class="lyric-line" style="--i:4;">so the memories turn dark</span>
+    </div>
+    
+    <!-- Bottom Left -->
+    <div class="lyric-container lyric-bl">
+        <span class="lyric-line" style="--i:0;">Give me back my time</span>
+        <span class="lyric-line" style="--i:1;">and I will give you</span>
+        <span class="lyric-line" style="--i:2;">back your heart</span>
+        <span class="lyric-line" style="--i:3;">But my head is full</span>
+        <span class="lyric-line" style="--i:4;">of poison</span>
+    </div>
+    
+    <!-- Bottom Right -->
+    <div class="lyric-container lyric-br">
+        <span class="lyric-line" style="--i:0;">and my heart</span>
+        <span class="lyric-line" style="--i:1;">is full of doubt</span>
+        <span class="lyric-line" style="--i:2;">Baby boy honey boy</span>
+        <span class="lyric-line" style="--i:3;">got to love the way</span>
+        <span class="lyric-line" style="--i:4;">you look at me</span>
+    </div>
+    
+    <!-- Left Side (Vertical) -->
+    <div class="lyric-container lyric-left">
+        <span class="lyric-line" style="--i:0;">I wish I wish</span>
+        <span class="lyric-line" style="--i:1;">I wish you</span>
+        <span class="lyric-line" style="--i:2;">loved me less</span>
+        <span class="lyric-line" style="--i:3;">don't go</span>
+        <span class="lyric-line" style="--i:4;">don't go</span>
+    </div>
+    
+    <!-- Right Side (Vertical) -->
+    <div class="lyric-container lyric-right">
+        <span class="lyric-line" style="--i:0;">Tell me</span>
+        <span class="lyric-line" style="--i:1;">something</span>
+        <span class="lyric-line" style="--i:2;">honest</span>
+        <span class="lyric-line" style="--i:3;">memories</span>
+        <span class="lyric-line" style="--i:4;">turn dark</span>
+    </div>
 
     <!-- ════════ CROSSHAIR ════════ -->
     <div class="crosshair">
@@ -408,7 +621,7 @@
     <!-- ════════ AUDIO with MP3 LINK ════════ -->
     <audio id="bgMusic" loop preload="auto">
         <!-- 🔗 CHANGE THIS URL to your MP3 link -->
-        <source src="https://example.com/olivia-rodrigo-the-cure.mp3" type="audio/mpeg">
+        <source src="https://www.image2url.com/r2/default/audio/1784962198456-d948e2c8-639b-4cdf-93c6-f349f6a06e3d.mp3" type="audio/mpeg">
         Your browser does not support the audio element.
     </audio>
 
@@ -588,6 +801,7 @@
         console.log('📁 Edit CONFIG in the <script> tag to customize.');
         console.log('🔗 All images and music use direct URLs - no files needed!');
         console.log('🎵 Currently playing: Olivia Rodrigo - The Cure');
+        console.log('✨ Lyrics floating in all corners!');
     </script>
 </body>
 </html>
