@@ -30,7 +30,7 @@
             
             /* ── Music Player ── */
             --song-label: '♫ currently playing';     /* Label above song */
-            --song-name: 'Olivia Rodrigo';           /* Song title */
+            --song-name: 'Olivia Rodrigo - The Cure'; /* Song title */
             --music-image: url('music_image.png');   /* Album art */
         }
         
@@ -179,6 +179,13 @@
             background: rgba(255, 255, 255, 0.04);
             border-radius: 20px;
             border: 1px solid rgba(255, 255, 255, 0.06);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .music-player:hover {
+            background: rgba(255, 105, 180, 0.05);
+            border-color: rgba(255, 105, 180, 0.2);
         }
         
         .music-label {
@@ -224,6 +231,40 @@
         
         .music-song::before {
             content: var(--song-name);
+        }
+        
+        /* ── Music Controls ── */
+        .music-controls {
+            margin-top: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+        }
+        
+        .music-controls button {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.6);
+            padding: 6px 14px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 12px;
+            font-family: 'Segoe UI', sans-serif;
+            transition: all 0.3s ease;
+            letter-spacing: 0.5px;
+        }
+        
+        .music-controls button:hover {
+            background: rgba(255, 105, 180, 0.15);
+            border-color: rgba(255, 105, 180, 0.3);
+            color: #ffffff;
+        }
+        
+        .music-controls .status {
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.3);
+            font-family: 'Segoe UI', sans-serif;
         }
         
         /* ── Artist List ── */
@@ -332,11 +373,16 @@
 
         <hr class="divider-line" />
 
-        <div class="music-player">
+        <div class="music-player" id="musicPlayer">
             <div class="music-label"></div>
             <div class="music-info">
                 <div class="music-image"></div>
                 <div class="music-song"></div>
+            </div>
+            <div class="music-controls">
+                <button id="playBtn">▶ Play</button>
+                <button id="pauseBtn">⏸ Pause</button>
+                <span class="status" id="musicStatus">● Click to play</span>
             </div>
         </div>
 
@@ -359,10 +405,11 @@
         </div>
     </div>
 
-    <!-- ════════ AUDIO (hidden) ════════ -->
-    <audio id="bgMusic" loop autoplay>
-        <source src="song.mp3" type="audio/mpeg">
-        <!-- ⚡ Set your song file: song.mp3 (Olivia Rodrigo - The Cure) ⚡ -->
+    <!-- ════════ AUDIO with MP3 LINK ════════ -->
+    <audio id="bgMusic" loop preload="auto">
+        <!-- 🔗 CHANGE THIS URL to your MP3 link -->
+        <source src="https://example.com/olivia-rodrigo-the-cure.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
     </audio>
 
     <script>
@@ -391,9 +438,11 @@
             
             // ── Music ──
             songLabel: '♫ currently playing',
-            songName: 'Olivia Rodrigo',         // Main artist
-            musicImage: 'music_image.png',      // Olivia Rodrigo album art
-            musicFile: 'song.mp3',              // The Cure by Olivia Rodrigo
+            songName: 'Olivia Rodrigo - The Cure',
+            musicImage: 'music_image.png',
+            
+            // 🔗 DIRECT MP3 LINK (change this to your URL)
+            musicUrl: 'https://example.com/olivia-rodrigo-the-cure.mp3',
         };
         
         // ─────────────────────────────────────────────
@@ -432,28 +481,105 @@
                 root.style.setProperty('--music-image', `url('${CONFIG.musicImage}')`);
             }
             
-            // Audio
+            // ── Set MP3 Link ──
             const audio = document.getElementById('bgMusic');
-            if (CONFIG.musicFile) {
-                audio.querySelector('source').src = CONFIG.musicFile;
+            const source = audio.querySelector('source');
+            if (CONFIG.musicUrl) {
+                source.src = CONFIG.musicUrl;
                 audio.load();
+                console.log('🎵 Music URL set to:', CONFIG.musicUrl);
             }
         }
         
-        // ── Auto-play audio (user gesture required) ──
-        document.addEventListener('click', () => {
-            const audio = document.getElementById('bgMusic');
+        // ── Audio Controls ──
+        const audio = document.getElementById('bgMusic');
+        const playBtn = document.getElementById('playBtn');
+        const pauseBtn = document.getElementById('pauseBtn');
+        const musicStatus = document.getElementById('musicStatus');
+        const musicPlayer = document.getElementById('musicPlayer');
+        
+        function updateStatus(text) {
+            musicStatus.textContent = text;
+        }
+        
+        function playMusic() {
+            audio.play().then(() => {
+                updateStatus('▶ Playing');
+                playBtn.style.opacity = '0.5';
+                pauseBtn.style.opacity = '1';
+            }).catch((err) => {
+                updateStatus('⚠️ Click to play');
+                console.log('Autoplay blocked - waiting for user interaction');
+            });
+        }
+        
+        function pauseMusic() {
+            audio.pause();
+            updateStatus('⏸ Paused');
+            playBtn.style.opacity = '1';
+            pauseBtn.style.opacity = '0.5';
+        }
+        
+        playBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            playMusic();
+        });
+        
+        pauseBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            pauseMusic();
+        });
+        
+        // Click on music player to play/pause
+        musicPlayer.addEventListener('click', () => {
             if (audio.paused) {
-                audio.play().catch(() => {});
+                playMusic();
+            } else {
+                pauseMusic();
+            }
+        });
+        
+        // Auto-play on any click (for browsers that require user interaction)
+        document.addEventListener('click', () => {
+            if (audio.paused && audio.src) {
+                playMusic();
             }
         }, { once: true });
+        
+        // Audio event listeners
+        audio.addEventListener('play', () => {
+            updateStatus('▶ Playing');
+            playBtn.style.opacity = '0.5';
+            pauseBtn.style.opacity = '1';
+        });
+        
+        audio.addEventListener('pause', () => {
+            if (!audio.ended) {
+                updateStatus('⏸ Paused');
+                playBtn.style.opacity = '1';
+                pauseBtn.style.opacity = '0.5';
+            }
+        });
+        
+        audio.addEventListener('ended', () => {
+            updateStatus('● Ended');
+            playBtn.style.opacity = '1';
+            pauseBtn.style.opacity = '0.5';
+        });
+        
+        audio.addEventListener('error', (e) => {
+            console.error('Audio error:', e);
+            updateStatus('⚠️ Error loading music');
+            musicStatus.style.color = 'rgba(255, 100, 100, 0.6)';
+        });
         
         // ── Apply on load ──
         applyConfig();
         
         console.log('🌸 Yuki ♡ guns.lol loaded!');
         console.log('📁 Edit CONFIG in the <script> tag to customize.');
-        console.log('📂 Files needed: background.png, cursor.png, music_image.png, song.mp3');
+        console.log('🔗 Change musicUrl in CONFIG to your MP3 link');
+        console.log('📂 Files needed: background.png, cursor.png, music_image.png');
         console.log('🎵 Currently playing: Olivia Rodrigo - The Cure');
     </script>
 </body>
