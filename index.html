@@ -10,8 +10,8 @@
         /* Change these values to customize your page */
         
         :root {
-            /* Background */
-            --bg-image: url('background.png');      /* Set your background image */
+            /* Background - Will be set by JavaScript */
+            --bg-image: none;
             --bg-color: #1a0a1e;                    /* Fallback background color */
             
             /* Crosshair */
@@ -25,13 +25,13 @@
             --name-size: 52px;                      /* Name font size */
             --name-font: 'Georgia', serif;          /* Name font */
             
-            /* Mouse cursor */
-            --cursor-url: url('cursor.png');        /* Custom cursor image */
+            /* Mouse cursor - Will be set by JavaScript */
+            --cursor-url: none;
             
-            /* ── Music Player ── */
+            /* ── Music Player - Will be set by JavaScript ── */
             --song-label: '♫ currently playing';     /* Label above song */
             --song-name: 'Olivia Rodrigo - The Cure'; /* Song title */
-            --music-image: url('music_image.png');   /* Album art */
+            --music-image: none;                     /* Album art */
         }
         
         /* ────────── STYLES ────────── */
@@ -376,7 +376,7 @@
         <div class="music-player" id="musicPlayer">
             <div class="music-label"></div>
             <div class="music-info">
-                <div class="music-image"></div>
+                <div class="music-image" id="musicImage"></div>
                 <div class="music-song"></div>
             </div>
             <div class="music-controls">
@@ -415,11 +415,13 @@
     <script>
         // ─────────────────────────────────────────────
         //  🎯 CUSTOMIZATION: Edit these values directly
+        //  🔗 Use direct image URLs from the web
         // ─────────────────────────────────────────────
         
         const CONFIG = {
             // ── Background ──
-            backgroundImage: 'background.png',   // Your background image file
+            // 🔗 CHANGE THIS: Your background image URL
+            backgroundImage: 'https://images.unsplash.com/photo-1519681393784-d120267933ba?w=1920',
             backgroundColor: '#1a0a1e',
             
             // ── Crosshair ──
@@ -434,14 +436,17 @@
             nameFont: "'Georgia', serif",
             
             // ── Cursor ──
-            cursorImage: 'cursor.png',
+            // 🔗 CHANGE THIS: Your custom cursor image URL
+            cursorImage: 'https://cur.cursors-4u.net/cursors/cur-11/cur105369.cur',
             
             // ── Music ──
             songLabel: '♫ currently playing',
             songName: 'Olivia Rodrigo - The Cure',
-            musicImage: 'music_image.png',
             
-            // 🔗 DIRECT MP3 LINK (change this to your URL)
+            // 🔗 CHANGE THIS: Your album art image URL
+            musicImage: 'https://img.wattpad.com/29e1f524bf301020e923bac25ed422d3e7aeb9cf/68747470733a2f2f73332e616d617a6f6e6177732e636f6d2f776174747061642d6d656469612d736572766963652f53746f7279496d6167652f764f744b765461456e69796e37513d3d2d32362e313831373866613635356236643830663235353837333339313836322e6a7067?s=fit&w=720&h=720',
+            
+            // 🔗 CHANGE THIS: Your MP3 URL
             musicUrl: 'https://example.com/olivia-rodrigo-the-cure.mp3',
         };
         
@@ -474,12 +479,15 @@
                 root.style.setProperty('--cursor-url', `url('${CONFIG.cursorImage}')`);
             }
             
-            // Music
+            // Music Image
+            const musicImageEl = document.getElementById('musicImage');
+            if (CONFIG.musicImage && musicImageEl) {
+                musicImageEl.style.backgroundImage = `url('${CONFIG.musicImage}')`;
+            }
+            
+            // Music Labels
             root.style.setProperty('--song-label', `'${CONFIG.songLabel}'`);
             root.style.setProperty('--song-name', `'${CONFIG.songName}'`);
-            if (CONFIG.musicImage) {
-                root.style.setProperty('--music-image', `url('${CONFIG.musicImage}')`);
-            }
             
             // ── Set MP3 Link ──
             const audio = document.getElementById('bgMusic');
@@ -578,8 +586,7 @@
         
         console.log('🌸 Yuki ♡ guns.lol loaded!');
         console.log('📁 Edit CONFIG in the <script> tag to customize.');
-        console.log('🔗 Change musicUrl in CONFIG to your MP3 link');
-        console.log('📂 Files needed: background.png, cursor.png, music_image.png');
+        console.log('🔗 All images and music use direct URLs - no files needed!');
         console.log('🎵 Currently playing: Olivia Rodrigo - The Cure');
     </script>
 </body>
